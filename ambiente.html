@@ -77,6 +77,9 @@
             </div>
           </div>
         </div>
+
+        <p><a href="#combinador-colores" class="btn btn-sm btn-combinador mt-2"> Combinar colores</a></p>
+
       </aside>
 
       <section class="productos col-12 col-md-9 col-lg-10">
@@ -394,7 +397,7 @@
         </div>
 
         <h3 id="cortinas" class="titulo-seccion-principal mb-4" style="font-weight:bold">Cortinas</h3>      
-        <h3 id="ambiente">Ambiente</h3>
+        <h4 id="ambiente">Ambiente</h4>
         <div class="row">
 
           <div class="col-6 col-md-3 mb-4">
@@ -531,7 +534,7 @@
 
         </div>
 
-        <h3 id="cocina">Cocina</h3>
+        <h4 id="cocina">Cocina</h4>
         <div class="row">
 
           <div class="col-6 col-md-3 mb-4">
@@ -570,6 +573,25 @@
             </div>
           </div>
 
+        </div>
+
+        <!-- Combinador de colores vía The Color API -->
+        <div id="combinador-colores" class="mt-5 pt-4 border-top">
+          <h3 class="titulo-seccion-principal mb-2">Inspiración de colores para tu espacio</h3>
+          <p class="mb-3">Elegí un tono base y mirá opciones armónicas para combinar tus ambientes y textiles.</p>
+
+          <div class="d-flex flex-wrap gap-2 align-items-center mb-4">
+            <label for="selector-color" class="fw-bold">Color base:</label>
+            <select id="selector-color" class="form-select w-auto">
+              <option value="1ba4e8" selected>Celeste</option>
+              <option value="d8cbb8">Arena / Crudo</option>
+              <option value="8fa395">Verde Salvia</option>
+              <option value="c97b63">Terracota</option>
+              <option value="7d848c">Gris Perla</option>
+            </select>
+          </div>
+
+          <div id="contenedor-paleta" class="row g-3"></div>
         </div>
 
       </section>
