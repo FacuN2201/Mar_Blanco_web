@@ -1,14 +1,14 @@
 # Mar Blanco - Página Web 
 
-Sitio web multipágina desarrollado para **Mar Blanco**, una blanquería ubicada en Munro (Vicente López). El proyecto reúne el catálogo organizado por rubros, información de medios de pago, canales de consulta, un carrito de compras con envío del pedido por WhatsApp y una herramienta interactiva de combinación de colores para ambientes mediante una API pública.
+Sitio web multipágina desarrollado para **Mar Blanco**, una blanquería ubicada en Munro, Vicente López. El proyecto reúne el catálogo organizado por rubros, información de medios de pago, canales de consulta, un carrito de compras con envío del pedido por WhatsApp y una herramienta interactiva de combinación de colores para ambientes mediante una API pública.
 
 ---
 
 ## Tecnologías y Arquitectura
 
-* **HTML5:** Estructura multipágina interconectada (`index.html`, rubros de catálogo y páginas informativas/de contacto).
-* **CSS3:** Hoja de estilos personalizada (`recursos/style.css`) con diseño responsivo, clases auxiliares propias y separación de estilos respecto del marcado.
-* **Bootstrap 5.3.3:** Sistema de grillas (`container`, `row`, `col`), componentes de interfaz y clases de utilidad para espaciado y disposición.
+* **HTML:** Estructura multipágina interconectada (`index.html`, rubros de catálogo y páginas informativas/de contacto).
+* **CSS:** Hoja de estilos personalizada (`recursos/style.css`) con diseño responsivo, clases auxiliares propias y separación de estilos respecto del marcado.
+* **Bootstrap:** Sistema de grillas (`container`, `row`, `col`), componentes de interfaz y clases de utilidad para espaciado y disposición.
 * **JavaScript:** Lógica en `recursos/funciones.js` para el buscador en tiempo real, gestión del carrito y armado del mensaje de WhatsApp, navegación/menús y consumo asíncrono de API pública con `fetch` y `async/await` (incluyendo manejo de errores con `try / catch`).
 
 ---
