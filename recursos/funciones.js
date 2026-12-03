@@ -480,6 +480,8 @@ function finalizar() {
   window.open('https://wa.me/5491162575749?text=' + encodeURIComponent(mensaje), '_blank');
 }
 
+// =========================================================================
+// THE COLOR API
 async function cargarPaletaColores(hexBase = "1ba4e8") {
   const contenedor = document.getElementById("contenedor-paleta");
   if (!contenedor) 
