@@ -19,7 +19,8 @@ function iniciarMenu() {
   var boton = document.getElementById('btn-menu');
   var menu = document.getElementById('menu-principal');
 
-  if (!boton || !menu) return;
+  if (!boton || !menu) 
+    return;
 
   boton.addEventListener('click', function() {
     menu.classList.toggle('activo');
@@ -102,6 +103,7 @@ function filtrarProductos() {
 
   for (i = 0; i < titulos.length; i++) {
     titulos[i].style.display = 'none';
+    titulos[i].classList.remove('sin-linea');
   }
 
   for (i = 0; i < productos.length; i++) {
@@ -114,6 +116,13 @@ function filtrarProductos() {
       for (j = 0; j < p.titulos.length; j++) {
         p.titulos[j].style.display = '';
       }
+    }
+  }
+
+  for (i = 0; i < titulos.length; i++) {
+    if (titulos[i].style.display !== 'none') {
+      titulos[i].classList.add('sin-linea');
+      break;
     }
   }
 }
@@ -138,12 +147,13 @@ function iniciarBotonArriba() {
 }
 
 // =========================================================================
-// VALIDACIÓN VISUAL DEL FORMULARIO DE CONTACTO
+// FORMULARIO DE CONTACTO
 
 function iniciarFormulario() {
   var formulario = document.getElementById('contactoForm');
 
-  if (!formulario) return;
+  if (!formulario) 
+    return;
 
   formulario.noValidate = true;
 
@@ -191,21 +201,38 @@ function emailEsValido(valor) {
   var posArroba = valor.indexOf('@');
   var posPunto = valor.lastIndexOf('.');
 
-  if (valor.includes(' ')) return false;
-  if (posArroba < 1) return false;
-  if (valor.indexOf('@', posArroba + 1) !== -1) return false;
-  if (posPunto < posArroba + 2) return false;
-  if (posPunto > valor.length - 3) return false;
+  if (valor.includes(' '))
+    return false;
+
+  if (posArroba < 1)
+    return false;
+
+  if (valor.indexOf('@', posArroba + 1) !== -1)
+    return false;
+
+  if (posPunto < posArroba + 2)
+    return false;
+
+  if (posPunto > valor.length - 3)
+    return false;
+
   return true;
 }
 
 function campoEsValido(campo) {
   var valor = campo.value.trim();
 
-  if (campo.id === 'nombre') return valor.length >= 5 && valor.includes(' ') && soloNumeros(valor) === '';
-  if (campo.id === 'email') return emailEsValido(valor);
-  if (campo.id === 'telefono') return telefonoEsValido(valor);
-  if (campo.id === 'mensaje') return valor.length >= 10;
+  if (campo.id === 'nombre')
+    return valor.length >= 5 && valor.includes(' ') && soloNumeros(valor) === '';
+  
+  if (campo.id === 'email')
+    return emailEsValido(valor);
+
+  if (campo.id === 'telefono')
+    return telefonoEsValido(valor);
+
+  if (campo.id === 'mensaje')
+    return valor.length >= 10;
 
   return true;
 }
@@ -231,7 +258,8 @@ function enviarFormulario(evento) {
     pintarCampo(campos[i]);
   }
 
-  if (evento.target.querySelector('.is-invalid')) return;
+  if (evento.target.querySelector('.is-invalid')) 
+    return;
 
   alert('¡Gracias por tu consulta! Te vamos a responder a la brevedad.');
   evento.target.reset();
@@ -263,7 +291,9 @@ function iniciarCarrito() {
 
   try {
     carrito = JSON.parse(localStorage.getItem('marBlancoCarrito')) || [];
-  } catch (e) {}
+  } catch (e) {
+
+  }
 
   document.body.insertAdjacentHTML('beforeend',
     '<div class="offcanvas offcanvas-end" id="panelCarrito" tabindex="-1">' +
@@ -289,7 +319,8 @@ function iniciarCarrito() {
   var tarjetas = document.querySelectorAll('.tarjeta-producto, .tarjeta-producto-vendido');
 
   for (i = 0; i < tarjetas.length; i++) {
-    if (!tarjetas[i].querySelector('.titulo-producto') || !tarjetas[i].querySelector('.precio-producto')) continue;
+    if (!tarjetas[i].querySelector('.titulo-producto') || !tarjetas[i].querySelector('.precio-producto')) 
+      continue;
 
     var boton = document.createElement('button');
     boton.type = 'button';
@@ -326,15 +357,24 @@ function clickAgregar(evento) {
 function clickPanel(evento) {
   var boton = evento.target.closest('button');
 
-  if (!boton) return;
+  if (!boton) 
+    return;
 
   var accion = boton.getAttribute('data-accion');
   var i = Number(boton.getAttribute('data-indice'));
 
-  if (accion === 'sumar') cambiar(i, 1);
-  else if (accion === 'restar') cambiar(i, -1);
-  else if (accion === 'quitar') cambiar(i, -carrito[i].cantidad);
-  else if (accion === 'finalizar') finalizar();
+  if (accion === 'sumar')
+    cambiar(i, 1);
+
+  else if (accion === 'restar')
+    cambiar(i, -1);
+
+  else if (accion === 'quitar')
+    cambiar(i, -carrito[i].cantidad);
+
+  else if (accion === 'finalizar')
+    finalizar();
+
   else if (accion === 'vaciar') {
     carrito = [];
     dibujarCarrito();
@@ -422,7 +462,9 @@ function dibujarCarrito() {
 
   try {
     localStorage.setItem('marBlancoCarrito', JSON.stringify(carrito));
-  } catch (e) {}
+  } catch (e) {
+
+  }
 }
 
 function finalizar() {
@@ -437,3 +479,69 @@ function finalizar() {
 
   window.open('https://wa.me/5491162575749?text=' + encodeURIComponent(mensaje), '_blank');
 }
+
+async function cargarPaletaColores(hexBase = "1ba4e8") {
+  const contenedor = document.getElementById("contenedor-paleta");
+  if (!contenedor) 
+    return;
+
+  contenedor.textContent = "Buscando combinación ideal...";
+
+  try {
+    const respuesta = await fetch(
+      `https://www.thecolorapi.com/scheme?hex=${hexBase}&mode=analogic&count=4`
+    );
+
+    if (!respuesta.ok) {
+      throw new Error("Error al consultar The Color API");
+    }
+
+    const datos = await respuesta.json();
+    contenedor.innerHTML = "";
+
+    datos.colors.forEach((color) => {
+      const hex = color.hex.value;
+      const nombre = color.name.value;
+
+      const col = document.createElement("div");
+      col.className = "col-6 col-md-3 mb-3";
+
+      const card = document.createElement("div");
+      card.className = "tarjeta-producto h-100";
+
+      const muestra = document.createElement("div");
+      muestra.className = "muestra-color color-dinamico";
+      muestra.style.setProperty("--color-muestra", hex);
+
+      const cuerpo = document.createElement("div");
+      cuerpo.className = "info-producto text-center";
+
+      const titulo = document.createElement("h4");
+      titulo.className = "titulo-producto";
+      titulo.textContent = nombre;
+
+      const codigo = document.createElement("p");
+      codigo.className = "precio-producto";
+      codigo.textContent = hex;
+
+      cuerpo.appendChild(titulo);
+      cuerpo.appendChild(codigo);
+      card.appendChild(muestra);
+      card.appendChild(cuerpo);
+      col.appendChild(card);
+      contenedor.appendChild(col);
+    });
+  } catch (error) {
+    contenedor.textContent = "No se pudieron cargar los colores en este momento.";
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const selector = document.getElementById("selector-color");
+  if (selector) {
+    cargarPaletaColores(selector.value);
+    selector.addEventListener("change", (e) => {
+      cargarPaletaColores(e.target.value);
+    });
+  }
+});

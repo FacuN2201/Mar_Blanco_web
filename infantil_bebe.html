@@ -61,6 +61,7 @@
           <p class="mb-2"><a href="#bata" class="text-dark">Bata y ponchos</a></p>
           <p class="mb-2"><a href="#sabanas" class="text-dark">Juego de sábanas</a></p>
           <p class="mb-2"><a href="#protector" class="text-dark">Protector de colchón</a></p>
+          <p><a href="#combinador-colores" class="btn btn-sm btn-combinador mt-2"> Combinar colores</a></p>
         </div>
       </aside>
 
@@ -258,6 +259,25 @@
           </div>
         </div>
 
+        <!-- Combinador de colores vía The Color API -->
+        <div id="combinador-colores" class="mt-5 pt-4 border-top">
+          <h3 class="titulo-seccion-principal mb-2">Inspiración de colores para tu espacio</h3>
+          <p class="mb-3">Elegí un tono base y mirá opciones armónicas para combinar tus ambientes y textiles.</p>
+
+          <div class="d-flex flex-wrap gap-2 align-items-center mb-4">
+            <label for="selector-color" class="fw-bold">Color base:</label>
+            <select id="selector-color" class="form-select w-auto">
+              <option value="1ba4e8" selected>Celeste</option>
+              <option value="d8cbb8">Arena / Crudo</option>
+              <option value="8fa395">Verde Salvia</option>
+              <option value="c97b63">Terracota</option>
+              <option value="7d848c">Gris Perla</option>
+            </select>
+          </div>
+
+          <div id="contenedor-paleta" class="row g-3"></div>
+        </div>
+        
       </section>
 
     </div>

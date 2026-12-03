@@ -64,7 +64,7 @@ main {
   display: none;
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 768px) {
   .btn-menu {
     display: block;
     margin: 0 auto;
@@ -273,6 +273,12 @@ main h3:first-of-type {
   margin-top: 0;
 }
 
+.titulo-seccion-principal.sin-linea {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 0;
+}
+
 /* =========================================================================
   PÁGINAS DE TEXTO (QUIÉNES SOMOS / BENEFICIOS Y PAGOS) */
 
@@ -373,4 +379,24 @@ main h3:first-of-type {
 .btn-scroll-top:hover {
   opacity: 1;
   background-color: #1078ac;
+}
+
+.muestra-color {
+  height: 110px;
+  width: 100%;
+}
+
+.color-dinamico {
+  background-color: var(--color-muestra, #1ba4e8);
+}
+
+.btn-combinador {
+  color: #1ba4e8;
+  border-color: #1ba4e8;
+}
+
+.btn-combinador:hover {
+  background-color: #1ba4e8;
+  border-color: #1ba4e8;
+  color: #ffffff;
 }
